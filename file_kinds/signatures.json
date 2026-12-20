@@ -1,0 +1,72 @@
+{
+  "pdf": {
+    "extensions": ["pdf"],
+    "types": ["application/pdf", "application/x-pdf"]
+  },
+  "zip": {
+    "extensions": ["zip", "ooxml", "docx", "xlsx", "pptx", "docm", "xlsm", "pptm", "odt", "ods", "odp"],
+    "types": [
+      "application/zip", "application/x-zip-compressed",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "application/vnd.ms-word.document.macroenabled.12",
+      "application/vnd.ms-excel.sheet.macroenabled.12",
+      "application/vnd.ms-powerpoint.presentation.macroenabled.12",
+      "application/vnd.oasis.opendocument.text",
+      "application/vnd.oasis.opendocument.spreadsheet",
+      "application/vnd.oasis.opendocument.presentation"
+    ],
+    "prefixes": ["504b0304", "504b0506", "504b0708"]
+  },
+  "ole2": {
+    "extensions": ["ole2", "ole", "doc", "xls", "ppt"],
+    "types": ["application/msword", "application/vnd.ms-excel", "application/vnd.ms-powerpoint"],
+    "prefixes": ["d0cf11e0a1b11ae1"]
+  },
+  "rtf": {
+    "extensions": ["rtf"],
+    "types": ["application/rtf", "text/rtf"],
+    "prefixes": ["7b5c727466"]
+  },
+  "png": {
+    "extensions": ["png"],
+    "types": ["image/png"],
+    "prefixes": ["89504e470d0a1a0a"]
+  },
+  "jpeg": {
+    "extensions": ["jpg", "jpeg"],
+    "types": ["image/jpeg"],
+    "prefixes": ["ffd8ff"]
+  },
+  "gif": {
+    "extensions": ["gif"],
+    "types": ["image/gif"],
+    "prefixes": ["474946383761", "474946383961"]
+  },
+  "webp": {
+    "extensions": ["webp"],
+    "types": ["image/webp"]
+  },
+  "gzip": {
+    "extensions": ["gz", "gzip"],
+    "types": ["application/gzip", "application/x-gzip"],
+    "prefixes": ["1f8b08"]
+  },
+  "html": {
+    "extensions": ["html", "htm", "xhtml", "xht"],
+    "types": ["text/html", "application/xhtml+xml"]
+  },
+  "xml": {
+    "extensions": ["xml"],
+    "types": ["application/xml", "text/xml"]
+  },
+  "csv": {
+    "extensions": ["csv"],
+    "types": ["text/csv", "application/csv"]
+  },
+  "tsv": {
+    "extensions": ["tsv"],
+    "types": ["text/tab-separated-values"]
+  }
+}
