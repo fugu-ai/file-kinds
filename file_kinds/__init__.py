@@ -1,43 +1,21 @@
 """Classify candidate download links by their path and declared content type."""
 
-import json
 import re
 import unicodedata
-from importlib.resources import files
-from types import MappingProxyType
 from urllib.parse import unquote
+
+from ._consistent import consistent
+from ._rules import FILE_KINDS, FILE_MIME_TOKENS, _media_type
 
 __all__ = [
     "FILE_KINDS",
     "FILE_MIME_TOKENS",
+    "consistent",
     "file_kind",
     "pdf_preview",
     "pdf_stem_key",
     "table_kind",
 ]
-
-_RULES = json.loads(
-    files(__package__).joinpath("rules.json").read_text(encoding="utf-8")
-)
-
-
-FILE_KINDS = tuple(
-    MappingProxyType(
-        {
-            "kind": rule["kind"],
-            "extensions": tuple(rule["extensions"]),
-            "content_types": tuple(rule["content_types"]),
-        }
-    )
-    for rule in _RULES["kinds"]
-)
-FILE_MIME_TOKENS = tuple(_RULES["file_content_type_tokens"]) + tuple(
-    mime for rule in FILE_KINDS for mime in rule["content_types"]
-)
-
-
-def _media_type(content_type: str | None) -> str:
-    return (content_type or "").partition(";")[0].strip().lower()
 
 
 def table_kind(extension: str, content_type: str | None = None) -> str | None:

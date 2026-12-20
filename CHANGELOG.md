@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `consistent` for an optional check of the first 4,096 download
+  bytes in both bindings (#5). The default allows interchangeable
+  document containers. Strict mode checks the promised signature family.
+  Existing link classification is unchanged.
 - Add WordPress PDF preview recognition and a normalized stem comparison
   helper in both bindings (#1). Matching upload URLs now return
   `derived_image` even with a document MIME hint. The TypeScript

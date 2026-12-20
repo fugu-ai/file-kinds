@@ -15,7 +15,12 @@
   "files": [
     "dist/index.js",
     "dist/index.d.ts",
-    "file_kinds/rules.json"
+    "dist/consistent.js",
+    "dist/consistent.d.ts",
+    "dist/rules.js",
+    "dist/rules.d.ts",
+    "file_kinds/rules.json",
+    "file_kinds/signatures.json"
   ],
   "scripts": {
     "build": "tsc",

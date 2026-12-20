@@ -77,9 +77,83 @@ A match alone cannot prove that WordPress created the image. Group by
 owner and stem, check for the original PDF and treat multiple families
 as ambiguous. An original upload can itself be called `Report-pdf.jpg`.
 
-## What it does not do
+## Check a download
 
-No network calls, byte inspection, file validation or download policy. Use these hints to route candidate links, never as proof of file contents.
+Pass a specific format, extension, media type, filename or URL to
+`consistent(promised_kind, first_bytes, content_type=None, mode="compatible", final_url=None)`.
+The JavaScript function takes the same arguments in the same order. Use
+`bytes` in Python and a `Uint8Array` or `Buffer` in Node. Only the first
+4,096 bytes are inspected. Pass the start of the file after transport decoding.
+
+```python
+from file_kinds import consistent
+
+head = b"PK\x03\x04"
+print(consistent("report.pdf", head))
+# {'ok': True, 'observed_kind': 'zip', 'reason': 'compatible_container'}
+print(consistent("pdf", head, mode="strict"))
+# {'ok': False, 'observed_kind': 'zip', 'reason': 'mismatch'}
+```
+
+```ts
+import { consistent } from "file-kinds";
+
+const head = Buffer.from("PK\x03\x04");
+const result = consistent("report.pdf", head, "application/pdf", "strict");
+console.log(result.ok, result.observed_kind, result.reason);
+// false zip mismatch
+```
+
+The requested and final URLs both contribute hints. A file extension
+before a matrix parameter counts, as do URL-decoded `file`, `filename`,
+`name`, `mime`, `content-type` and `content_type` query values. Fragments
+are ignored. Path escapes stay encoded. A response Content-Type is a
+fallback only when no recognised promise exists. Use the original URL
+or a specific format for strict checks. The link classifier's `document`
+label alone cannot tell a PDF from a spreadsheet.
+
+### Interpreting the result
+
+- Both modes reject empty input (`empty`). Clear HTML in place of a file
+  fails with `html_page`, even when the header claims the expected format.
+- **Strict** requires the observed format to match every recognised promise.
+  A match yields `match`. Unrecognised signatures, conflicting promises
+  and broad labels fail with `mismatch`. Unrecognised hints are ignored.
+- **Compatible** is the default. Any matching promise suffices (`match`),
+  except that a page hint cannot cancel a file hint for an HTML response.
+  PDF, ZIP, OLE2 and RTF may substitute for each other (`compatible_container`).
+  HTML can satisfy an XML URL (`compatible_page`). The broad `document`
+  label covers those four containers, XML, CSV and TSV. `image` and
+  `derived_image` cover the four image formats below.
+- Compatible mode also passes a nonempty, non-HTML response as `unverified`
+  when only a response header is available, no hint is recognised, or a
+  CSV, TSV, caption, audio, video or stream promise exists. These inputs
+  may lack a recognisable signature. This even permits a different binary
+  format for a text promise. Use strict mode if that would be unacceptable.
+  Remaining failures use `mismatch`.
+
+### What the bytes can tell you
+
+The [shared format table](file_kinds/signatures.json) lists extensions,
+media types and binary prefixes. `observed_kind` is one of the following.
+
+| Value | Evidence |
+| --- | --- |
+| `pdf` | A complete `%PDF-` within the first 1,024 bytes, including after a UTF-8 or UTF-16 BOM. A leading recognised HTML tag or other binary signature takes priority. |
+| `zip` | A ZIP local entry, empty archive or spanning signature. OOXML, macro-enabled Office files and OpenDocument share this family. |
+| `ole2`, `rtf` | The OLE compound-file or RTF prefix. Legacy DOC, XLS and PPT share the OLE2 prefix. |
+| `png`, `jpeg`, `gif`, `webp`, `gzip` | A matching prefix, including GIF87a or GIF89a, RIFF with WEBP at byte eight, or gzip with the deflate method byte. |
+| `html`, `xml` | Opening markup after a BOM, whitespace, complete comments and optional XML declaration. XHTML with an HTML root counts as HTML. |
+| `csv`, `tsv` | Two nonblank lines with matching positive delimiter counts outside paired double quotes. Tabs win ties. A single row with a delimiter after a closing markup tag also counts. Document and sign-in tags take precedence over a table. Multiline quoted fields can be missed. |
+| `unknown` | No recognised evidence within the supplied prefix. |
+
+A short prefix can pass as soon as the entire signature is present.
+Neither mode opens an archive, validates the rest of a file, identifies
+the contents of an Office package or proves that a response is safe.
+
+## Scope
+
+No network calls, file I/O on your downloads or retry policy. The link classifiers only inspect URLs and media types. Byte inspection is optional.
 
 Development checks use `uv sync --frozen`, `uv run pytest -q`, `uv run ruff check .`, `npm test` and `npm run lint`.
 
