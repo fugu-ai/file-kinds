@@ -1,12 +1,21 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { FILE_KINDS, FILE_MIME_TOKENS, fileKind, tableKind } from "file-kinds";
+import {
+	FILE_KINDS,
+	FILE_MIME_TOKENS,
+	fileKind,
+	pdfPreview,
+	pdfStemKey,
+	tableKind,
+} from "file-kinds";
 const cases = JSON.parse(
 	readFileSync(new URL("./cases.json", import.meta.url), "utf8"),
 );
 for (const c of cases) {
-	test(`${c.url} ${c.content_type ?? ""}`, () => {
+	test(`${c.stem ?? c.url} ${c.content_type ?? ""}`, () => {
+		assert.deepEqual(pdfPreview(c.url), c.preview ?? null);
+		if ("stem" in c) assert.equal(pdfStemKey(c.stem), c.key);
 		assert.equal(fileKind(c.url, c.content_type), c.kind);
 	});
 }
