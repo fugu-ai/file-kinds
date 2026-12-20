@@ -1,0 +1,103 @@
+{
+  "kinds": [
+    {
+      "kind": "stream",
+      "extensions": [
+        "m3u8",
+        "mpd"
+      ],
+      "content_types": [
+        "mpegurl",
+        "dash+xml"
+      ]
+    },
+    {
+      "kind": "captions",
+      "extensions": [
+        "vtt",
+        "srt",
+        "ttml",
+        "dfxp"
+      ],
+      "content_types": [
+        "text/vtt",
+        "ttml+xml",
+        "x-subrip"
+      ]
+    },
+    {
+      "kind": "audio",
+      "extensions": [
+        "mp3",
+        "m4a",
+        "wav",
+        "ogg",
+        "oga",
+        "opus",
+        "aac",
+        "flac"
+      ],
+      "content_types": [
+        "audio/"
+      ]
+    },
+    {
+      "kind": "video",
+      "extensions": [
+        "mp4",
+        "m4v",
+        "mov",
+        "webm",
+        "ogv"
+      ],
+      "content_types": [
+        "video/"
+      ]
+    },
+    {
+      "kind": "document",
+      "extensions": [
+        "pdf",
+        "docx",
+        "rtf",
+        "xlsx",
+        "pptx",
+        "doc",
+        "xls",
+        "ppt",
+        "csv",
+        "xhtml",
+        "xml",
+        "zip",
+        "odt",
+        "ods",
+        "odp",
+        "xbrl"
+      ],
+      "content_types": []
+    }
+  ],
+  "file_content_type_tokens": [
+    "pdf",
+    "word",
+    "msword",
+    "rtf",
+    "sheet",
+    "excel",
+    "presentation",
+    "powerpoint",
+    "officedocument",
+    "audio",
+    "video",
+    "csv",
+    "application/xhtml+xml",
+    "application/zip",
+    "application/x-zip-compressed",
+    "opendocument",
+    "mpegurl",
+    "application/dash+xml",
+    "text/vtt",
+    "application/ttml+xml",
+    "application/x-subrip"
+  ]
+}

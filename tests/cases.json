@@ -1,0 +1,147 @@
+[
+  {
+    "url": "https://example.com/ir/q3-call.vtt",
+    "kind": "captions"
+  },
+  {
+    "url": "https://example.com/ir/q3-call.srt",
+    "kind": "captions"
+  },
+  {
+    "url": "https://example.com/ir/q3-call.ttml?v=2",
+    "kind": "captions"
+  },
+  {
+    "url": "https://example.com/ir/q3-call.dfxp#t",
+    "kind": "captions"
+  },
+  {
+    "url": "https://example.com/ir/q3/manifest.mpd",
+    "kind": "stream"
+  },
+  {
+    "url": "https://example.com/ir/q3/master.m3u8",
+    "kind": "stream"
+  },
+  {
+    "url": "https://example.com/ir/cmd.ogv",
+    "kind": "video"
+  },
+  {
+    "url": "https://example.com/ir/cmd.mp4",
+    "kind": "video"
+  },
+  {
+    "url": "https://example.com/ir/podcast.opus",
+    "kind": "audio"
+  },
+  {
+    "url": "https://example.com/ir/podcast.mp3",
+    "kind": "audio"
+  },
+  {
+    "url": "https://example.com/ir/annual-report.pdf",
+    "kind": "document"
+  },
+  {
+    "url": "https://example.com/ir/esef.xbrl",
+    "kind": "document"
+  },
+  {
+    "url": "https://example.com/media/track",
+    "content_type": "text/vtt; charset=utf-8",
+    "kind": "captions"
+  },
+  {
+    "url": "https://example.com/media/track",
+    "content_type": "application/ttml+xml",
+    "kind": "captions"
+  },
+  {
+    "url": "https://example.com/media/play",
+    "content_type": "application/dash+xml",
+    "kind": "stream"
+  },
+  {
+    "url": "https://example.com/media/play",
+    "content_type": "application/vnd.apple.mpegurl",
+    "kind": "stream"
+  },
+  {
+    "url": "https://example.com/media/play.m3u8",
+    "content_type": "audio/mpegurl",
+    "kind": "stream"
+  },
+  {
+    "url": "https://example.com/media/clip",
+    "content_type": "video/mp4",
+    "kind": "video"
+  },
+  {
+    "url": "https://example.com/media/clip",
+    "content_type": "audio/ogg",
+    "kind": "audio"
+  },
+  {
+    "url": "https://example.com/media/talk.vtt",
+    "content_type": "text/plain",
+    "kind": "captions"
+  },
+  {
+    "url": "https://cdn.zip",
+    "kind": null
+  },
+  {
+    "url": "/.mp3",
+    "kind": null
+  },
+  {
+    "url": "image.jpg?file=foo.pdf",
+    "kind": null
+  },
+  {
+    "url": "/notes#x.mp4",
+    "kind": null
+  },
+  {
+    "url": "plain",
+    "content_type": "text/html",
+    "kind": null
+  },
+  {
+    "url": "/clip.MP4#part",
+    "kind": "video"
+  },
+  {
+    "url": "file",
+    "content_type": "Application/PDF",
+    "kind": "document"
+  },
+  {
+    "url": "index",
+    "content_type": "application/json",
+    "kind": null
+  },
+  {
+    "url": "talk.mp4",
+    "content_type": "audio/mpeg",
+    "kind": "audio"
+  },
+  {
+    "url": "//cdn.mp4?x=1",
+    "kind": null
+  },
+  {
+    "url": "/demo.pdf",
+    "content_type": "video/mp4",
+    "kind": "video"
+  },
+  {
+    "url": "/path/.hidden.pdf",
+    "kind": "document"
+  },
+  {
+    "url": "https://example.test/report%2Epdf",
+    "kind": null
+  }
+]

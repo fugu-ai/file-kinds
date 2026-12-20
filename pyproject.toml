@@ -1,0 +1,17 @@
+[project]
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+name = "file-kinds"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Classify download links from extensions and content types"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
