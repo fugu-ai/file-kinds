@@ -143,5 +143,230 @@
   {
     "url": "https://example.test/report%2Epdf",
     "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf.jpg",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": null
+    }
+  },
+  {
+    "url": "https://site.example/wp-content/uploads/2025/Report-pdf-212x300.jpg",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": null
+    }
+  },
+  {
+    "url": "/app/uploads/Report-pdf-01.jpg",
+    "kind": null
+  },
+  {
+    "url": "/app/uploads/Report-pdf-00-200x300.jpg",
+    "kind": null
+  },
+  {
+    "url": "/app/uploads/Report-pdf-0.jpeg",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": 0
+    }
+  },
+  {
+    "url": "/app/uploads/Report-pdf-012x300.webp",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": null
+    }
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf-1-724x1024.jpg",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": 1
+    }
+  },
+  {
+    "url": "/app/uploads/Report-pdf-300x212.webp",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": null
+    }
+  },
+  {
+    "url": "/blog/app/uploads/Report-PDF-2.JPEG",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": 2
+    }
+  },
+  {
+    "url": "/wp-content/uploads/2025/Ｒｅ́sumé.ß-pdf.jpg",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "résumé.ss",
+      "family": null
+    }
+  },
+  {
+    "url": "/wp-content/uploads/2025/X-pdf-pdf-12.webp",
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "x-pdf",
+      "family": 12
+    },
+    "content_type": "application/pdf"
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf.jpg?",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf.jpg#",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf.jpg?x=2",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf.jpg#abc",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf%2D1.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf-1%2Ejpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/%2552eport-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf.jpg;v=2",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/a;b/Report-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025//Report-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/./Report-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/../Report-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/a\\b/Report-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/x-pdf.png",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/x-pdf-2x.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/x-pdf-1-2.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/foo?file=Report-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/x-pdf.jpg/other.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/x-pdf.jpg\n",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads/2025/x-pdf-9007199254740992.jpg",
+    "kind": null
+  },
+  {
+    "url": "/files/X-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "/wp-content/uploads2/X-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "https://wp-content/uploads/X-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "//app/uploads/X-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "https://a.example/?q=/app/uploads/X-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "https://a.example/../app/uploads/X-pdf.jpg",
+    "kind": null
+  },
+  {
+    "url": "unknown",
+    "kind": null,
+    "stem": "X%252DY",
+    "key": "x-y"
+  },
+  {
+    "url": "unknown",
+    "kind": null,
+    "stem": "R%25C3%25A9sum%C3%A9",
+    "key": "résumé"
+  },
+  {
+    "url": "unknown",
+    "kind": null,
+    "stem": "Straẞe",
+    "key": "strasse"
+  },
+  {
+    "url": "unknown",
+    "kind": null,
+    "stem": "ﬃΣςı",
+    "key": "ffiσσı"
+  },
+  {
+    "url": "unknown",
+    "kind": null,
+    "stem": "%FF",
+    "key": null
+  },
+  {
+    "url": "unknown",
+    "kind": null,
+    "stem": "X%3",
+    "key": null
   }
 ]

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-export type FileKind = "stream" | "captions" | "audio" | "video" | "document";
+export type FileKind =
+	"stream" | "captions" | "audio" | "video" | "document" | "derived_image";
 const rules: {
 	kinds: { kind: FileKind; extensions: string[]; content_types: string[] }[];
 	file_content_type_tokens: string[];
@@ -40,6 +41,7 @@ export function fileKind(
 	url: string,
 	contentType?: string | null,
 ): FileKind | null {
+	if (pdfPreview(url)) return "derived_image";
 	const path = url
 		.split(/[?#]/, 1)[0]
 		.replace(/^(?:[A-Za-z][A-Za-z0-9+.-]*:)?\/\/[^/]*/, "");
@@ -50,4 +52,52 @@ export function fileKind(
 	if (kind) return kind;
 	const mime = (contentType ?? "").toLowerCase();
 	return FILE_MIME_TOKENS.some((t) => mime.includes(t)) ? "document" : null;
+}
+
+/** Decode a comparison stem, then normalize and case-fold it. */
+export function pdfStemKey(stem: string): string | null {
+	try {
+		for (let i = 0; i < 8 && stem.includes("%"); i++) {
+			stem = decodeURIComponent(stem);
+		}
+	} catch {
+		return null;
+	}
+	if (stem.includes("%")) return null;
+	// Fold per character to avoid contextual final sigma. Cherokee folds
+	// to uppercase, dotless i stays distinct and both sharp S forms expand.
+	let key = "";
+	for (const c of stem.normalize("NFKC")) {
+		if (c === "ı") key += c;
+		else if (c === "ẞ") key += "ss";
+		else if (/\p{Script=Cherokee}/u.test(c)) key += c.toUpperCase();
+		else key += c.toUpperCase().toLowerCase();
+	}
+	return key;
+}
+
+/** Recognize a WordPress PDF preview name without inferring its origin. */
+export function pdfPreview(
+	url: string,
+): { pdf_stem: string; family: number | null } | null {
+	if (/[?#%;\\\s\p{Cc}]/u.test(url)) return null;
+	// URL would silently collapse dot segments before inspection.
+	const path = url.replace(/^https?:\/\/[^/]+/i, "");
+	if (
+		!path.startsWith("/") ||
+		path.includes("//") ||
+		path.split("/").some((s) => s === "." || s === "..")
+	)
+		return null;
+	if (!/\/(?:wp-content|app)\/uploads\//i.test(path)) return null;
+	const match =
+		/^(.+)-pdf(?:-(0|[1-9][0-9]*))?(?:-[0-9]+x[0-9]+)?\.(?:jpe?g|webp)$/i.exec(
+			path.slice(path.lastIndexOf("/") + 1),
+		);
+	if (!match) return null;
+	const family = match[2] ? Number(match[2]) : null;
+	if (match[2] && (match[2].length > 16 || !Number.isSafeInteger(family)))
+		return null;
+	const pdf_stem = pdfStemKey(match[1]);
+	return pdf_stem === null ? null : { pdf_stem, family };
 }
