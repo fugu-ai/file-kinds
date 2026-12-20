@@ -32,9 +32,22 @@ for (const [url, mime] of links) {
 }
 ```
 
-Rules run in the order listed above. The first extension or content-type match wins. For example an HLS manifest with an audio MIME type stays a stream. A recognised file MIME token alone defaults to document. Unrecognised links return Python `None` or JavaScript `null`. The filename excludes query strings, fragments and hostnames. Percent escapes stay encoded.
+Rules run in the order listed above. The first extension or content-type match wins. For example an HLS manifest with an audio MIME type stays a stream. A recognized document media type alone defaults to document. Unrecognised links return Python `None` or JavaScript `null`. The filename excludes query strings, fragments and hostnames. Percent escapes stay encoded.
 
 If you already parsed a filename, use Python `table_kind(extension, content_type)` or TypeScript `tableKind(extension, contentType)`. Pass the extension without a dot, or an empty string for no extension. This returns only direct rule matches. For example, an empty extension with `application/pdf` returns None or null here, while the URL classifiers above return document. Both bindings expose the read-only ordered `FILE_KINDS` rules and `FILE_MIME_TOKENS` for building candidate filters.
+
+## Content types
+
+Both classifiers discard parameters after the first semicolon, trim the
+media type and lowercase it before comparing the complete `type/subtype`.
+For example, `Application/X-PDF; charset=UTF-8` matches the listed PDF
+alias. Neither `application/pdf-preview` nor a parameter containing
+`application/pdf` matches. A known extension still works independently.
+
+`FILE_MIME_TOKENS` now lists complete media types, including explicit
+aliases and all direct rule types. For custom filters use exact membership
+after normalization. Unlisted audio and video subtypes no longer match by
+prefix. See [the shared rules](file_kinds/rules.json) for the full list.
 
 ## WordPress PDF preview names
 
@@ -66,7 +79,7 @@ as ambiguous. An original upload can itself be called `Report-pdf.jpg`.
 
 ## What it does not do
 
-No network calls, byte inspection, file validation or download policy. Content-type tokens are substring hints. Use these hints to route candidate links, never as proof of file contents.
+No network calls, byte inspection, file validation or download policy. Use these hints to route candidate links, never as proof of file contents.
 
 Development checks use `uv sync --frozen`, `uv run pytest -q`, `uv run ruff check .`, `npm test` and `npm run lint`.
 

@@ -36,7 +36,12 @@ def test_ordered_rules_and_document_fallback():
             assert table_kind(ext.upper()) == rule["kind"]
         for mime in rule["content_types"]:
             assert table_kind("", mime.upper()) == rule["kind"]
-    assert "pdf" in FILE_MIME_TOKENS
+    assert "application/pdf" in FILE_MIME_TOKENS
+    for mime in FILE_MIME_TOKENS:
+        assert file_kind("", f" {mime.upper()} ; charset=utf-8")
+        assert file_kind("", f"{mime}-preview") is None
+        assert file_kind("", f"x-{mime}") is None
+        assert table_kind("", f"{mime}-preview") is None
     assert table_kind("", "application/pdf") is None
     assert file_kind("", "application/pdf") == "document"
     assert table_kind("mp4", "audio/mpeg") == "audio"

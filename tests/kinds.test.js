@@ -31,7 +31,13 @@ test("ordered rules and document fallback", () => {
 		for (const mime of rule.content_types)
 			assert.equal(tableKind("", mime.toUpperCase()), rule.kind);
 	}
-	assert.ok(FILE_MIME_TOKENS.includes("pdf"));
+	assert.ok(FILE_MIME_TOKENS.includes("application/pdf"));
+	for (const mime of FILE_MIME_TOKENS) {
+		assert.ok(fileKind("", ` ${mime.toUpperCase()} ; charset=utf-8`));
+		assert.equal(fileKind("", `${mime}-preview`), null);
+		assert.equal(fileKind("", `x-${mime}`), null);
+		assert.equal(tableKind("", `${mime}-preview`), null);
+	}
 	assert.equal(tableKind("", "application/pdf"), null);
 	assert.equal(fileKind("", "application/pdf"), "document");
 	assert.equal(tableKind("mp4", "audio/mpeg"), "audio");

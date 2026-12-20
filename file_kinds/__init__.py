@@ -31,15 +31,21 @@ FILE_KINDS = tuple(
     )
     for rule in _RULES["kinds"]
 )
-FILE_MIME_TOKENS = tuple(_RULES["file_content_type_tokens"])
+FILE_MIME_TOKENS = tuple(_RULES["file_content_type_tokens"]) + tuple(
+    mime for rule in FILE_KINDS for mime in rule["content_types"]
+)
+
+
+def _media_type(content_type: str | None) -> str:
+    return (content_type or "").partition(";")[0].strip().lower()
 
 
 def table_kind(extension: str, content_type: str | None = None) -> str | None:
     """Match an extension without a dot and a MIME hint, without a generic document fallback."""
     ext = extension.lower()
-    mime = (content_type or "").lower()
+    mime = _media_type(content_type)
     for rule in FILE_KINDS:
-        if ext in rule["extensions"] or any(t in mime for t in rule["content_types"]):
+        if ext in rule["extensions"] or mime in rule["content_types"]:
             return rule["kind"]
     return None
 
@@ -58,8 +64,8 @@ def file_kind(url: str, content_type: str | None = None) -> str | None:
     kind = table_kind(ext if stem else "", content_type)
     if kind:
         return kind
-    mime = (content_type or "").lower()
-    if any(t in mime for t in FILE_MIME_TOKENS):
+    mime = _media_type(content_type)
+    if mime in FILE_MIME_TOKENS:
         return "document"
     return None
 
