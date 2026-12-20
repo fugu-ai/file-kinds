@@ -368,5 +368,135 @@
     "kind": null,
     "stem": "X%3",
     "key": null
+  },
+  {
+    "url": "download",
+    "content_type": " APPLICATION/PDF  ; charset=UTF-8",
+    "kind": "document"
+  },
+  {
+    "url": "download",
+    "content_type": "application/X-PDF; name=\"X.wav\"",
+    "kind": "document"
+  },
+  {
+    "url": "download",
+    "content_type": "application/pdf-preview",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "x-application/pdfx",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "not-application/pdf",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "application /pdf",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "application/pdf, text/html",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "text/plain; name=\"application/pdf\"",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "audio/",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "x-audio/mpeg",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "audio/mpeg-preview",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "text/vtt-preview",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "application/dash+xmlish",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "application/zipx",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "application/mswordish",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": "video/mp4-extra",
+    "kind": null
+  },
+  {
+    "url": "download",
+    "content_type": " AUDIO/X-WAV ; charset=UTF-8",
+    "kind": "audio"
+  },
+  {
+    "url": "download",
+    "content_type": "application/x-mpegURL",
+    "kind": "stream"
+  },
+  {
+    "url": "download",
+    "content_type": "audio/mpegurl",
+    "kind": "stream"
+  },
+  {
+    "url": "download",
+    "content_type": "application/x-subrip",
+    "kind": "captions"
+  },
+  {
+    "url": "download",
+    "content_type": "text/csv",
+    "kind": "document"
+  },
+  {
+    "url": "download",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "document"
+  },
+  {
+    "url": "download",
+    "content_type": "application/vnd.oasis.opendocument.text",
+    "kind": "document"
+  },
+  {
+    "url": "download",
+    "content_type": "text/html; name=video/mp4",
+    "kind": null
+  },
+  {
+    "url": "slide.pdf",
+    "content_type": "text/html; x=video/mp4",
+    "kind": "document"
+  },
+  {
+    "url": "sound.mp3",
+    "content_type": "application/pdf",
+    "kind": "audio"
   }
 ]

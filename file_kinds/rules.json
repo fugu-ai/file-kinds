@@ -7,8 +7,12 @@
         "mpd"
       ],
       "content_types": [
-        "mpegurl",
-        "dash+xml"
+        "application/vnd.apple.mpegurl",
+        "application/mpegurl",
+        "application/x-mpegurl",
+        "audio/mpegurl",
+        "audio/x-mpegurl",
+        "application/dash+xml"
       ]
     },
     {
@@ -21,8 +25,8 @@
       ],
       "content_types": [
         "text/vtt",
-        "ttml+xml",
-        "x-subrip"
+        "application/ttml+xml",
+        "application/x-subrip"
       ]
     },
     {
@@ -38,7 +42,21 @@
         "flac"
       ],
       "content_types": [
-        "audio/"
+        "audio/mpeg",
+        "audio/mp3",
+        "audio/mp4",
+        "audio/x-m4a",
+        "audio/wav",
+        "audio/wave",
+        "audio/x-wav",
+        "audio/vnd.wave",
+        "audio/ogg",
+        "audio/opus",
+        "audio/aac",
+        "audio/x-aac",
+        "audio/flac",
+        "audio/x-flac",
+        "audio/webm"
       ]
     },
     {
@@ -51,7 +69,14 @@
         "ogv"
       ],
       "content_types": [
-        "video/"
+        "video/mp4",
+        "video/x-m4v",
+        "video/quicktime",
+        "video/webm",
+        "video/ogg",
+        "video/mpeg",
+        "video/x-msvideo",
+        "video/x-matroska"
       ]
     },
     {
@@ -78,26 +103,23 @@
     }
   ],
   "file_content_type_tokens": [
-    "pdf",
-    "word",
-    "msword",
-    "rtf",
-    "sheet",
-    "excel",
-    "presentation",
-    "powerpoint",
-    "officedocument",
-    "audio",
-    "video",
-    "csv",
+    "application/pdf",
+    "application/x-pdf",
+    "application/msword",
+    "application/rtf",
+    "text/rtf",
+    "text/csv",
+    "application/csv",
+    "application/vnd.ms-excel",
+    "application/vnd.ms-powerpoint",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.oasis.opendocument.text",
+    "application/vnd.oasis.opendocument.spreadsheet",
+    "application/vnd.oasis.opendocument.presentation",
     "application/xhtml+xml",
     "application/zip",
-    "application/x-zip-compressed",
-    "opendocument",
-    "mpegurl",
-    "application/dash+xml",
-    "text/vtt",
-    "application/ttml+xml",
-    "application/x-subrip"
+    "application/x-zip-compressed"
   ]
 }

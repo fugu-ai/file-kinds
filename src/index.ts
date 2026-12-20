@@ -17,7 +17,14 @@ export const FILE_KINDS = Object.freeze(
 		}),
 	),
 );
-export const FILE_MIME_TOKENS = Object.freeze(rules.file_content_type_tokens);
+export const FILE_MIME_TOKENS = Object.freeze([
+	...rules.file_content_type_tokens,
+	...FILE_KINDS.flatMap((rule) => rule.content_types),
+]);
+
+function mediaType(contentType?: string | null): string {
+	return (contentType ?? "").split(";", 1)[0].trim().toLowerCase();
+}
 
 /** Match an extension without a dot and a MIME hint, without a generic document fallback. */
 export function tableKind(
@@ -25,12 +32,9 @@ export function tableKind(
 	contentType?: string | null,
 ): FileKind | null {
 	const ext = extension.toLowerCase();
-	const mime = (contentType ?? "").toLowerCase();
+	const mime = mediaType(contentType);
 	for (const rule of FILE_KINDS) {
-		if (
-			rule.extensions.includes(ext) ||
-			rule.content_types.some((t) => mime.includes(t))
-		)
+		if (rule.extensions.includes(ext) || rule.content_types.includes(mime))
 			return rule.kind;
 	}
 	return null;
@@ -50,8 +54,8 @@ export function fileKind(
 	const ext = dot > 0 ? name.slice(dot + 1) : "";
 	const kind = tableKind(ext, contentType);
 	if (kind) return kind;
-	const mime = (contentType ?? "").toLowerCase();
-	return FILE_MIME_TOKENS.some((t) => mime.includes(t)) ? "document" : null;
+	const mime = mediaType(contentType);
+	return FILE_MIME_TOKENS.includes(mime) ? "document" : null;
 }
 
 /** Decode a comparison stem, then normalize and case-fold it. */
