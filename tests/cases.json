@@ -150,7 +150,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": null
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "https://site.example/wp-content/uploads/2025/Report-pdf-212x300.jpg",
@@ -158,7 +159,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": null
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/app/uploads/Report-pdf-01.jpg",
@@ -174,7 +176,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": 0
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/app/uploads/Report-pdf-012x300.webp",
@@ -182,7 +185,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": null
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/wp-content/uploads/2025/Report-pdf-1-724x1024.jpg",
@@ -190,7 +194,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": 1
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/app/uploads/Report-pdf-300x212.webp",
@@ -198,7 +203,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": null
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/blog/app/uploads/Report-PDF-2.JPEG",
@@ -206,7 +212,8 @@
     "preview": {
       "pdf_stem": "report",
       "family": 2
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/wp-content/uploads/2025/Ｒｅ́sumé.ß-pdf.jpg",
@@ -214,7 +221,8 @@
     "preview": {
       "pdf_stem": "résumé.ss",
       "family": null
-    }
+    },
+    "derived_images": true
   },
   {
     "url": "/wp-content/uploads/2025/X-pdf-pdf-12.webp",
@@ -223,7 +231,8 @@
       "pdf_stem": "x-pdf",
       "family": 12
     },
-    "content_type": "application/pdf"
+    "content_type": "application/pdf",
+    "derived_images": true
   },
   {
     "url": "/wp-content/uploads/2025/Report-pdf.jpg?",
@@ -498,5 +507,311 @@
     "url": "sound.mp3",
     "content_type": "application/pdf",
     "kind": "audio"
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf-1-724x1024.jpg",
+    "kind": null,
+    "preview": {
+      "pdf_stem": "report",
+      "family": 1
+    }
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf-1-724x1024.jpg",
+    "content_type": "application/pdf",
+    "kind": "document",
+    "preview": {
+      "pdf_stem": "report",
+      "family": 1
+    }
+  },
+  {
+    "url": "/wp-content/uploads/2025/Report-pdf-1-724x1024.jpg",
+    "content_type": "application/pdf",
+    "match": "substring",
+    "derived_images": true,
+    "kind": "derived_image",
+    "preview": {
+      "pdf_stem": "report",
+      "family": 1
+    }
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/mp2t",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/mp2t",
+    "match": "substring",
+    "kind": "video",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/x-flv",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/x-flv",
+    "match": "substring",
+    "kind": "video",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/x-ms-wmv",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/x-ms-wmv",
+    "match": "substring",
+    "kind": "video",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/3gpp",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "video/3gpp",
+    "match": "substring",
+    "kind": "video",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/x-ms-wma",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/x-ms-wma",
+    "match": "substring",
+    "kind": "audio",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "audio/x-ms-wma",
+    "kind": "video"
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "audio/x-ms-wma",
+    "match": "substring",
+    "kind": "audio"
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/basic",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/basic",
+    "match": "substring",
+    "kind": "audio",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "audio/basic",
+    "kind": "video"
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "audio/basic",
+    "match": "substring",
+    "kind": "audio"
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/3gpp",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/3gpp",
+    "match": "substring",
+    "kind": "audio",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "audio/3gpp",
+    "kind": "video"
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "audio/3gpp",
+    "match": "substring",
+    "kind": "audio"
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.ms-word.document.macroenabled.12",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.ms-word.document.macroenabled.12",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.template",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.template",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.oasis.opendocument.graphics",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/vnd.oasis.opendocument.graphics",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/x-rtf",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "application/x-rtf",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "Application/PDF; charset=binary",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "pdf",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "sheet",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio",
+    "match": "substring",
+    "kind": "document",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "mpegurl",
+    "match": "substring",
+    "kind": "stream",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "audio/mpegurl",
+    "match": "substring",
+    "kind": "stream",
+    "file_content_type": true
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "dash+xml",
+    "match": "substring",
+    "kind": "stream",
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "text/ttml+xml",
+    "match": "substring",
+    "kind": "captions",
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "text/html",
+    "match": "substring",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/file",
+    "content_type": "",
+    "match": "substring",
+    "kind": null,
+    "file_content_type": false
+  },
+  {
+    "url": "https://example.com/media/clip.mp4",
+    "content_type": "text/vtt",
+    "match": "substring",
+    "kind": "captions"
   }
 ]

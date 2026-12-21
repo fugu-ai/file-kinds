@@ -13,6 +13,10 @@
         "audio/mpegurl",
         "audio/x-mpegurl",
         "application/dash+xml"
+      ],
+      "content_type_substrings": [
+        "mpegurl",
+        "dash+xml"
       ]
     },
     {
@@ -27,6 +31,11 @@
         "text/vtt",
         "application/ttml+xml",
         "application/x-subrip"
+      ],
+      "content_type_substrings": [
+        "text/vtt",
+        "ttml+xml",
+        "x-subrip"
       ]
     },
     {
@@ -57,6 +66,9 @@
         "audio/flac",
         "audio/x-flac",
         "audio/webm"
+      ],
+      "content_type_substrings": [
+        "audio/"
       ]
     },
     {
@@ -77,6 +89,9 @@
         "video/mpeg",
         "video/x-msvideo",
         "video/x-matroska"
+      ],
+      "content_type_substrings": [
+        "video/"
       ]
     },
     {
@@ -99,7 +114,8 @@
         "odp",
         "xbrl"
       ],
-      "content_types": []
+      "content_types": [],
+      "content_type_substrings": []
     }
   ],
   "file_content_type_tokens": [
@@ -121,5 +137,28 @@
     "application/xhtml+xml",
     "application/zip",
     "application/x-zip-compressed"
+  ],
+  "file_content_type_substrings": [
+    "pdf",
+    "word",
+    "msword",
+    "rtf",
+    "sheet",
+    "excel",
+    "presentation",
+    "powerpoint",
+    "officedocument",
+    "audio",
+    "video",
+    "csv",
+    "application/xhtml+xml",
+    "application/zip",
+    "application/x-zip-compressed",
+    "opendocument",
+    "mpegurl",
+    "application/dash+xml",
+    "text/vtt",
+    "application/ttml+xml",
+    "application/x-subrip"
   ]
 }

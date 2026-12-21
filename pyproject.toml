@@ -2,7 +2,7 @@
 license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 name = "file-kinds"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.11"
 description = "Classify download links from extensions and content types"
 
