@@ -1,42 +1,103 @@
 import {
 	FILE_KINDS,
+	FILE_MIME_SUBSTRINGS,
 	FILE_MIME_TOKENS,
 	type FileKind,
+	type LinkKind,
 	mediaType,
 } from "./rules.js";
-export { FILE_KINDS, FILE_MIME_TOKENS, type FileKind };
+export {
+	FILE_KINDS,
+	FILE_MIME_SUBSTRINGS,
+	FILE_MIME_TOKENS,
+	type FileKind,
+	type LinkKind,
+};
 export { consistent } from "./consistent.js";
+
+/** `exact` compares the normalized media type with complete types;
+ * `substring` looks for the substring tokens anywhere in the lowercased header. */
+export type MatchMode = "exact" | "substring";
+export interface MatchOptions {
+	match?: MatchMode;
+}
+export interface FileKindOptions extends MatchOptions {
+	/** Return `derived_image` for WordPress PDF preview names. */
+	derivedImages?: boolean;
+}
+
+function contentTypeOf(
+	contentType: string | null | undefined,
+	match: MatchMode,
+): string {
+	if (match === "exact") return mediaType(contentType);
+	if (match === "substring") return (contentType ?? "").toLowerCase();
+	throw new RangeError(`match must be "exact" or "substring", not ${match}`);
+}
+
+function matches(
+	contentType: string,
+	exact: readonly string[],
+	substrings: readonly string[],
+	match: MatchMode,
+): boolean {
+	if (match === "exact") return exact.includes(contentType);
+	return contentType !== "" && substrings.some((t) => contentType.includes(t));
+}
 
 /** Match an extension without a dot and a MIME hint, without a generic document fallback. */
 export function tableKind(
 	extension: string,
 	contentType?: string | null,
-): FileKind | null {
+	{ match = "exact" }: MatchOptions = {},
+): LinkKind | null {
 	const ext = extension.toLowerCase();
-	const mime = mediaType(contentType);
+	const mime = contentTypeOf(contentType, match);
 	for (const rule of FILE_KINDS) {
-		if (rule.extensions.includes(ext) || rule.content_types.includes(mime))
+		if (
+			rule.extensions.includes(ext) ||
+			matches(mime, rule.content_types, rule.content_type_substrings, match)
+		)
 			return rule.kind;
 	}
 	return null;
+}
+
+/** Whether a declared content type alone names a downloadable file. */
+export function isFileContentType(
+	contentType?: string | null,
+	{ match = "exact" }: MatchOptions = {},
+): boolean {
+	const mime = contentTypeOf(contentType, match);
+	return matches(mime, FILE_MIME_TOKENS, FILE_MIME_SUBSTRINGS, match);
 }
 
 /** Return the first matching kind, or null when no rule matches. */
 export function fileKind(
 	url: string,
 	contentType?: string | null,
+	options?: MatchOptions & { derivedImages?: false },
+): LinkKind | null;
+export function fileKind(
+	url: string,
+	contentType: string | null | undefined,
+	options: FileKindOptions,
+): FileKind | null;
+export function fileKind(
+	url: string,
+	contentType?: string | null,
+	{ match = "exact", derivedImages = false }: FileKindOptions = {},
 ): FileKind | null {
-	if (pdfPreview(url)) return "derived_image";
+	if (derivedImages && pdfPreview(url)) return "derived_image";
 	const path = url
 		.split(/[?#]/, 1)[0]
 		.replace(/^(?:[A-Za-z][A-Za-z0-9+.-]*:)?\/\/[^/]*/, "");
 	const name = path.slice(path.lastIndexOf("/") + 1).toLowerCase();
 	const dot = name.lastIndexOf(".");
 	const ext = dot > 0 ? name.slice(dot + 1) : "";
-	const kind = tableKind(ext, contentType);
+	const kind = tableKind(ext, contentType, { match });
 	if (kind) return kind;
-	const mime = mediaType(contentType);
-	return FILE_MIME_TOKENS.includes(mime) ? "document" : null;
+	return isFileContentType(contentType, { match }) ? "document" : null;
 }
 
 /** Decode a comparison stem, then normalize and case-fold it. */

@@ -5,32 +5,66 @@ import unicodedata
 from urllib.parse import unquote
 
 from ._consistent import consistent
-from ._rules import FILE_KINDS, FILE_MIME_TOKENS, _media_type
+from ._rules import FILE_KINDS, FILE_MIME_SUBSTRINGS, FILE_MIME_TOKENS, _media_type
 
 __all__ = [
     "FILE_KINDS",
+    "FILE_MIME_SUBSTRINGS",
     "FILE_MIME_TOKENS",
     "consistent",
     "file_kind",
+    "is_file_content_type",
     "pdf_preview",
     "pdf_stem_key",
     "table_kind",
 ]
 
 
-def table_kind(extension: str, content_type: str | None = None) -> str | None:
+def _content_type(content_type: str | None, match: str) -> str:
+    if match == "exact":
+        return _media_type(content_type)
+    if match == "substring":
+        return (content_type or "").lower()
+    raise ValueError(f"match must be 'exact' or 'substring', not {match!r}")
+
+
+def _matches(
+    content_type: str, exact: tuple[str, ...], substrings: tuple[str, ...], match: str
+) -> bool:
+    if match == "exact":
+        return content_type in exact
+    return bool(content_type) and any(token in content_type for token in substrings)
+
+
+def table_kind(
+    extension: str, content_type: str | None = None, *, match: str = "exact"
+) -> str | None:
     """Match an extension without a dot and a MIME hint, without a generic document fallback."""
     ext = extension.lower()
-    mime = _media_type(content_type)
+    mime = _content_type(content_type, match)
     for rule in FILE_KINDS:
-        if ext in rule["extensions"] or mime in rule["content_types"]:
+        if ext in rule["extensions"] or _matches(
+            mime, rule["content_types"], rule["content_type_substrings"], match
+        ):
             return rule["kind"]
     return None
 
 
-def file_kind(url: str, content_type: str | None = None) -> str | None:
+def is_file_content_type(content_type: str | None, *, match: str = "exact") -> bool:
+    """Whether a declared content type alone names a downloadable file."""
+    mime = _content_type(content_type, match)
+    return _matches(mime, FILE_MIME_TOKENS, FILE_MIME_SUBSTRINGS, match)
+
+
+def file_kind(
+    url: str,
+    content_type: str | None = None,
+    *,
+    match: str = "exact",
+    derived_images: bool = False,
+) -> str | None:
     """Return the first matching kind, or None when no rule matches."""
-    if pdf_preview(url) is not None:
+    if derived_images and pdf_preview(url) is not None:
         return "derived_image"
     path = re.sub(
         r"^(?:[A-Za-z][A-Za-z0-9+.\-]*:)?//[^/]*",
@@ -39,11 +73,10 @@ def file_kind(url: str, content_type: str | None = None) -> str | None:
     )
     name = path.rsplit("/", 1)[-1].lower()
     stem, _, ext = name.rpartition(".")
-    kind = table_kind(ext if stem else "", content_type)
+    kind = table_kind(ext if stem else "", content_type, match=match)
     if kind:
         return kind
-    mime = _media_type(content_type)
-    if mime in FILE_MIME_TOKENS:
+    if is_file_content_type(content_type, match=match):
         return "document"
     return None
 

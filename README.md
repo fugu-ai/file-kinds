@@ -1,6 +1,6 @@
 # file-kinds
 
-Classify a download link as a stream, captions, audio, video, document or derived image. Python 3.11+ and Node 22+ use one ordered JSON table and the same fixtures. Neither binding needs a third-party runtime dependency.
+Classify a download link as a stream, captions, audio, video, document or (on request) derived image. Python 3.11+ and Node 22+ use one ordered JSON table and the same fixtures. Neither binding needs a third-party runtime dependency.
 
 In a Python virtual environment run `uv pip install .` from this directory.
 
@@ -46,8 +46,25 @@ alias. Neither `application/pdf-preview` nor a parameter containing
 
 `FILE_MIME_TOKENS` now lists complete media types, including explicit
 aliases and all direct rule types. For custom filters use exact membership
-after normalization. Unlisted audio and video subtypes no longer match by
-prefix. See [the shared rules](file_kinds/rules.json) for the full list.
+after normalization, or `is_file_content_type(content_type)` /
+`isFileContentType(contentType)`. Unlisted audio and video subtypes no
+longer match by prefix. See [the shared rules](file_kinds/rules.json) for
+the full list.
+
+### Substring mode
+
+Pass `match="substring"` in Python or `{ match: "substring" }` in
+TypeScript to `table_kind`, `file_kind` or `is_file_content_type` to
+reproduce a substring token table instead. The whole header is lowercased,
+parameters included, and matches when it contains a token. Each rule's
+`content_type_substrings` decide its kind (`audio/` matches every audio
+subtype, so `audio/basic` on `https://example.com/media/file` is audio).
+`FILE_MIME_SUBSTRINGS` decides whether a content type alone names a file,
+so `application/x-rtf` and
+`application/vnd.oasis.opendocument.graphics` count as documents. The two
+lists are separate: `dash+xml` alone is a stream kind but not a file type.
+Empty or missing content types never match. Substring matching is
+permissive by design, so `application/pdf-preview` matches too.
 
 ## WordPress PDF preview names
 
@@ -55,8 +72,11 @@ Python `pdf_preview(url)` and TypeScript `pdfPreview(url)` return
 `{"pdf_stem": "report", "family": 1}` for
 `/wp-content/uploads/Report-pdf-1-724x1024.jpg`. The family is an integer
 (or `None` / `null` without a collision number). Dimensions do not affect it.
-The URL classifiers now return `derived_image` for these names before MIME
-matching. Check exhaustive TypeScript switches when upgrading.
+The URL classifiers return `derived_image` for these names before MIME
+matching only when asked: `file_kind(url, mime, derived_images=True)` or
+`fileKind(url, mime, { derivedImages: true })`. Without the option (the
+default since 0.3.0) such a name is classified like any other link, and
+TypeScript narrows the result to `LinkKind`, which excludes `derived_image`.
 
 The helper accepts HTTP(S) URLs and absolute paths containing
 `/wp-content/uploads/` or `/app/uploads/`. It checks the filename for
